@@ -9,10 +9,27 @@ import * as THREE from "three";
 import * as CANNON from "cannon-es";
 
 const SKILLS = [
-  "Python", "SQL", "AWS", "Azure", "Linux", "Git & GitHub", "CI/CD",
-  "Coralogix", "Grafana", "Kibana", "PagerDuty", "Incident Response",
-  "AI Agents & Skills", "Claude Code", "Prompt Engineering", "Automation",
-  "Flask", "REST APIs", "JavaScript", "Leadership", "Problem Solving"
+  "AWS",
+  "Docker",
+  "Docker Compose",
+  "Terraform",
+  "GitHub Actions",
+  "Linux",
+  "Bash",
+  "Git & GitHub",
+  "CI/CD",
+  "Python",
+  "SQL / SQLite",
+  "REST APIs",
+  "Coralogix",
+  "Grafana",
+  "Kibana",
+  "PagerDuty",
+  "Incident Response",
+  "Azure",
+  "Flask",
+  "JavaScript",
+  "AI Automation"
 ];
 
 const COLORS = ["#db2777", "#c026d3", "#9333ea"];   // same palette as the 2D puzzle
