@@ -15,7 +15,7 @@ const SKILLS = [
   "Terraform",
   "GitHub Actions",
   "Linux",
-  "Bash",
+  "Claude Code",
   "Git & GitHub",
   "CI/CD",
   "Python",

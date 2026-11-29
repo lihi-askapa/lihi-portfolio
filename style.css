@@ -2317,46 +2317,4 @@ textarea {
   .edu-card:hover { transform: none; }
 }
 
-/* Context keeps professional operations and personal DevOps practice explicit. */
-.skills-context {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-  max-width: 1020px;
-  margin: -1rem auto 2.5rem;
-  text-align: left;
-}
-.skill-context-card {
-  padding: 1.4rem 1.5rem;
-  background: rgba(15, 23, 42, .72);
-  border: 1px solid rgba(168, 85, 247, .28);
-  border-radius: 18px;
-}
-.skill-context-card h3 {
-  margin: 0 0 .65rem;
-  font-size: 1.05rem;
-  color: var(--pink-light);
-}
-.skill-context-card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: .95rem;
-  line-height: 1.75;
-}
-.skill-context-card .skill-context-tools {
-  margin-top: .8rem;
-  font-size: .875rem;
-}
-.supporting-stack {
-  max-width: 950px;
-  margin: 2rem auto 0;
-  color: var(--muted);
-  font-size: .95rem;
-  line-height: 1.8;
-}
-.supporting-stack p { margin: .5rem 0; }
-.supporting-stack strong { color: var(--text); }
 #pulse-project { scroll-margin-top: 100px; }
-@media (max-width: 700px) {
-  .skills-context { grid-template-columns: 1fr; }
-}
