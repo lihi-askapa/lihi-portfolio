@@ -69,6 +69,7 @@
       <a href="#home">Home</a>
       <a href="#about">Skills</a>
       <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
       <a href="#projects">Projects</a>
       <a href="#riddles">Riddles</a>
       <a href="#contact">Contact Me</a>
@@ -596,10 +597,18 @@
         Completed Computer Science Degree Courses
       </p>
 
-      <div class="education-grid">
+      <div class="edu-tabs" role="tablist" aria-label="Course categories" hidden>
+        <button type="button" role="tab" class="edu-tab" data-filter="systems" aria-selected="true">Systems &amp; Networks <span>4</span></button>
+        <button type="button" role="tab" class="edu-tab" data-filter="programming" aria-selected="false">Programming &amp; Algorithms <span>6</span></button>
+        <button type="button" role="tab" class="edu-tab" data-filter="data" aria-selected="false">Data &amp; AI <span>2</span></button>
+        <button type="button" role="tab" class="edu-tab" data-filter="math" aria-selected="false">Math &amp; Theory <span>7</span></button>
+        <button type="button" role="tab" class="edu-tab" data-filter="all" aria-selected="false">All courses <span>19</span></button>
+      </div>
+
+      <div class="education-grid" id="educationGrid" role="tabpanel">
 
         <!-- COURSE 1 -->
-        <div class="edu-card fade-in-on-scroll">
+        <div class="edu-card fade-in-on-scroll" data-cat="math">
           <div class="edu-header">
             <span class="edu-badge">Course</span>
             <span class="edu-grade">83</span>
@@ -612,7 +621,7 @@
         </div>
 
         <!-- COURSE 2 -->
-        <div class="edu-card fade-in-on-scroll">
+        <div class="edu-card fade-in-on-scroll" data-cat="systems">
           <div class="edu-header">
             <span class="edu-badge">Course</span>
             <span class="edu-grade">95</span>
@@ -625,7 +634,7 @@
         </div>
 
         <!-- COURSE 3 -->
-        <div class="edu-card fade-in-on-scroll">
+        <div class="edu-card fade-in-on-scroll" data-cat="programming">
           <div class="edu-header">
             <span class="edu-badge">Course</span>
             <span class="edu-grade">100</span>
@@ -638,7 +647,7 @@
         </div>
 
         <!-- COURSE 4 -->
-        <div class="edu-card fade-in-on-scroll">
+        <div class="edu-card fade-in-on-scroll" data-cat="math">
           <div class="edu-header">
             <span class="edu-badge">Course</span>
             <span class="edu-grade">98</span>
@@ -651,7 +660,7 @@
         </div>
 
         <!-- COURSE 5 -->
-        <div class="edu-card fade-in-on-scroll">
+        <div class="edu-card fade-in-on-scroll" data-cat="math">
           <div class="edu-header">
             <span class="edu-badge">Course</span>
             <span class="edu-grade">100</span>
@@ -664,7 +673,7 @@
         </div>
 
         <!-- COURSE 6 -->
-        <div class="edu-card fade-in-on-scroll">
+        <div class="edu-card fade-in-on-scroll" data-cat="programming">
           <div class="edu-header">
             <span class="edu-badge">Course</span>
             <span class="edu-grade">83</span>
@@ -677,7 +686,7 @@
         </div>
 
         <!-- COURSE 7 -->
-        <div class="edu-card fade-in-on-scroll">
+        <div class="edu-card fade-in-on-scroll" data-cat="math">
           <div class="edu-header">
             <span class="edu-badge">Course</span>
             <span class="edu-grade">88</span>
@@ -690,7 +699,7 @@
         </div>
 
         <!-- COURSE 8 -->
-        <div class="edu-card fade-in-on-scroll">
+        <div class="edu-card fade-in-on-scroll" data-cat="programming">
           <div class="edu-header">
             <span class="edu-badge">Course</span>
             <span class="edu-grade">96</span>
@@ -703,7 +712,7 @@
         </div>
 
         <!-- COURSE 9 -->
-        <div class="edu-card fade-in-on-scroll">
+        <div class="edu-card fade-in-on-scroll" data-cat="programming">
           <div class="edu-header">
             <span class="edu-badge">Course</span>
             <span class="edu-grade">100</span>
@@ -716,7 +725,7 @@
         </div>
 
         <!-- COURSE 10 -->
-        <div class="edu-card fade-in-on-scroll">
+        <div class="edu-card fade-in-on-scroll" data-cat="math">
           <div class="edu-header">
             <span class="edu-badge">Course</span>
             <span class="edu-grade">75</span>
@@ -730,7 +739,7 @@
         </div>
 
         <!-- COURSE 11 -->
-        <div class="edu-card fade-in-on-scroll">
+        <div class="edu-card fade-in-on-scroll" data-cat="math">
           <div class="edu-header">
             <span class="edu-badge">Course</span>
             <span class="edu-grade">91</span>
@@ -743,7 +752,7 @@
         </div>
 
         <!-- COURSE 12 -->
-        <div class="edu-card fade-in-on-scroll">
+        <div class="edu-card fade-in-on-scroll" data-cat="programming">
           <div class="edu-header">
             <span class="edu-badge">Course</span>
             <span class="edu-grade">61</span>
@@ -757,7 +766,7 @@
         </div>
 
         <!-- COURSE 13 -->
-        <div class="edu-card fade-in-on-scroll">
+        <div class="edu-card fade-in-on-scroll" data-cat="systems">
           <div class="edu-header">
             <span class="edu-badge">Course</span>
             <span class="edu-grade">99</span>
@@ -771,7 +780,7 @@
         </div>
 
         <!-- COURSE 14 -->
-        <div class="edu-card fade-in-on-scroll">
+        <div class="edu-card fade-in-on-scroll" data-cat="systems">
           <div class="edu-header">
             <span class="edu-badge">Course</span>
             <span class="edu-grade">100</span>
@@ -785,7 +794,7 @@
         </div>
 
         <!-- COURSE 15 -->
-        <div class="edu-card fade-in-on-scroll">
+        <div class="edu-card fade-in-on-scroll" data-cat="data">
           <div class="edu-header">
             <span class="edu-badge">Course</span>
             <span class="edu-grade">95</span>
@@ -799,7 +808,7 @@
         </div>
 
         <!-- COURSE 16 -->
-        <div class="edu-card fade-in-on-scroll">
+        <div class="edu-card fade-in-on-scroll" data-cat="math">
           <div class="edu-header">
             <span class="edu-badge">Course</span>
             <span class="edu-grade">90</span>
@@ -813,7 +822,7 @@
         </div>
 
         <!-- COURSE 17 -->
-        <div class="edu-card fade-in-on-scroll">
+        <div class="edu-card fade-in-on-scroll" data-cat="programming">
           <div class="edu-header">
             <span class="edu-badge">Course</span>
             <span class="edu-grade">91</span>
@@ -828,7 +837,7 @@
         </div>
 
         <!-- COURSE 18 -->
-        <div class="edu-card fade-in-on-scroll">
+        <div class="edu-card fade-in-on-scroll" data-cat="systems">
           <div class="edu-header">
             <span class="edu-badge">Course</span>
             <span class="edu-grade">100</span>
@@ -843,7 +852,7 @@
         </div>
 
         <!-- COURSE 19 -->
-        <div class="edu-card fade-in-on-scroll">
+        <div class="edu-card fade-in-on-scroll" data-cat="data">
           <div class="edu-header">
             <span class="edu-badge">Course</span>
             <span class="edu-grade">90</span>
@@ -1548,7 +1557,7 @@
       <h2 class="contact-title">Contact Me</h2>
 
       <p class="contact-subtitle">
-        Have a DevOps or SRE opportunity? I'd be happy to connect.
+        Have a question, an idea or just want to say hi? I'd love to hear from you.
       </p>
 
       <form
@@ -2108,6 +2117,157 @@
       s.style.setProperty("--drift", ((Math.random() - 0.5) * 40).toFixed(0) + "px");
       box.appendChild(s);
     }
+  })();
+</script>
+
+<!-- ==========================================
+     NAVBAR: highlight the section you are in
+=========================================== -->
+
+<script>
+  (function () {
+    const links = document.querySelectorAll('.nav-links a[href^="#"]');
+    const ids = [...new Set([...links].map(a => a.getAttribute("href").slice(1)))];
+    const sections = ids.map(id => document.getElementById(id)).filter(Boolean);
+    if (!sections.length) return;
+
+    function setActive(id) {
+      links.forEach(a => {
+        const on = a.getAttribute("href") === "#" + id;
+        a.classList.toggle("active", on);
+        if (on) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    }
+
+    // The active section is the last one whose top has passed a line
+    // just below the sticky navbar.
+    function update() {
+      const nav = document.querySelector(".navbar");
+      const line = (nav ? nav.offsetHeight : 80) + 40;
+      let current = sections[0].id;
+      for (const s of sections) {
+        if (s.getBoundingClientRect().top - line <= 0) current = s.id;
+      }
+      // At the very bottom of the page, highlight the last section (Contact)
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = sections[sections.length - 1].id;
+      }
+      setActive(current);
+    }
+
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { update(); ticking = false; });
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  })();
+</script>
+
+<!-- ==========================================
+     EDUCATION: course category tabs
+     (without JavaScript all courses stay visible)
+=========================================== -->
+
+<script>
+  (function () {
+    const tabs = document.querySelectorAll(".edu-tab");
+    const grid = document.getElementById("educationGrid");
+    if (!tabs.length || !grid) return;
+    const cards = grid.querySelectorAll(".edu-card");
+    const tabList = document.querySelector(".edu-tabs");
+    tabList.hidden = false;
+
+    function select(tab, focus) {
+      const filter = tab.dataset.filter;
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      cards.forEach(c => {
+        const show = filter === "all" || c.dataset.cat === filter;
+        c.hidden = !show;
+        if (show) c.classList.add("show");
+      });
+      // On phones the tab row scrolls sideways: bring the chosen tab into view
+      // (only the row scrolls, never the page)
+      const rowLeft = tabList.scrollLeft;
+      const tabStart = tab.offsetLeft - tabList.offsetLeft;
+      const tabEnd = tabStart + tab.offsetWidth;
+      if (tabStart < rowLeft || tabEnd > rowLeft + tabList.clientWidth) {
+        tabList.scrollTo({ left: Math.max(0, tabStart - 16), behavior: reduceMotion ? "auto" : "smooth" });
+      }
+      if (focus) tab.focus();
+    }
+
+    // ---- Auto-advance through the topics so visitors see there is more ----
+    // Moves to the next tab every few seconds while the section is on screen.
+    // Pauses while the pointer or keyboard focus is on the courses, and stops
+    // for good once the visitor picks a tab or scrolls the tab row.
+    // Skipped for people who prefer reduced motion.
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const AUTO_MS = 4500;
+    const section = document.getElementById("education");
+    const autoTabs = [...tabs].filter(t => t.dataset.filter !== "all");
+    let autoTimer = null;
+    let autoStopped = reduceMotion;
+    let inView = false;
+    let paused = false;
+
+    function stopAuto() {
+      autoStopped = true;
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+
+    function syncAuto() {
+      const shouldRun = !autoStopped && inView && !paused && !document.hidden;
+      if (shouldRun && !autoTimer) {
+        autoTimer = setInterval(() => {
+          const current = autoTabs.findIndex(t => t.getAttribute("aria-selected") === "true");
+          select(autoTabs[(current + 1) % autoTabs.length], false);
+        }, AUTO_MS);
+      } else if (!shouldRun && autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    if (!reduceMotion && section && "IntersectionObserver" in window) {
+      new IntersectionObserver(entries => {
+        inView = entries[0].isIntersecting;
+        syncAuto();
+      }, { threshold: 0.25 }).observe(section);
+
+      [tabList, grid].forEach(el => {
+        el.addEventListener("mouseenter", () => { paused = true; syncAuto(); });
+        el.addEventListener("mouseleave", () => { paused = false; syncAuto(); });
+        el.addEventListener("focusin", () => { paused = true; syncAuto(); });
+        el.addEventListener("focusout", () => { paused = false; syncAuto(); });
+      });
+      // a finger on the tab row means the visitor is exploring it
+      tabList.addEventListener("touchstart", stopAuto, { passive: true });
+      tabList.addEventListener("wheel", stopAuto, { passive: true });
+      document.addEventListener("visibilitychange", syncAuto);
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => { stopAuto(); select(tab, false); });
+      tab.addEventListener("keydown", e => {
+        let next = null;
+        if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+        if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (e.key === "Home") next = tabs[0];
+        if (e.key === "End") next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); stopAuto(); select(next, true); }
+      });
+    });
+
+    select(tabs[0], false);
   })();
 </script>
 

@@ -2318,3 +2318,96 @@ textarea {
 }
 
 #pulse-project { scroll-margin-top: 100px; }
+
+
+/* =========================================
+   NAVBAR – active section
+========================================= */
+
+/* sections land below the sticky navbar when you jump to them */
+main section[id] { scroll-margin-top: 80px; }
+
+.nav-links a.active {
+  opacity: 1;
+  color: #fff;
+  border-bottom-color: var(--pink);
+}
+
+
+/* =========================================
+   EDUCATION – course category tabs
+========================================= */
+
+.edu-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0 auto 0.5rem;
+}
+
+.edu-tabs[hidden] { display: none; }
+
+.edu-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: #a9a6b8;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.edu-tab span {
+  font-size: 0.78rem;
+  min-width: 1.5rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+}
+
+.edu-tab:hover {
+  color: #ecebf2;
+  border-color: rgba(243, 46, 144, 0.55);
+}
+
+.edu-tab[aria-selected="true"] {
+  color: #fff;
+  background: rgba(243, 46, 144, 0.16);
+  border-color: var(--pink);
+}
+
+.edu-tab[aria-selected="true"] span {
+  background: var(--pink);
+  color: #fff;
+}
+
+.edu-tab:focus-visible {
+  outline: 2px solid var(--pink-light);
+  outline-offset: 2px;
+}
+
+/* a tighter grid so each category fits in about one screen */
+.education-grid {
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.edu-card[hidden] { display: none; }
+
+@media (max-width: 600px) {
+  .edu-tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+    scrollbar-width: none;
+  }
+  .edu-tabs::-webkit-scrollbar { display: none; }
+  .edu-tab { flex: 0 0 auto; }
+}
