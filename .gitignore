@@ -1,2 +1,11 @@
 portfolio_backend/portfolio_backend/.env
 portfolio_backend/portfolio_backend/*.env
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
