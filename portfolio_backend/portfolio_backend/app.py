@@ -1,20 +1,23 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-from sendgrid import SendGridAPIClient
-from sendgrid.helpers.mail import Mail
 from dotenv import load_dotenv
 import logging
 import os
 import pathlib
 import re
+import requests
 
 # --- טעינת משתני סביבה מתוך .env (לפיתוח מקומי בלבד; ב-Render מגדירים Environment Variables) ---
 BASE_DIR = pathlib.Path(__file__).resolve().parent
-ENV_PATH = BASE_DIR / "portfolio_backend/.env"
+ENV_PATH = BASE_DIR / ".env"
 load_dotenv(ENV_PATH)
 
-SENDGRID_API_KEY = os.getenv("SENDGRID_API_KEY")
-EMAIL_FROM = os.getenv("EMAIL_FROM")
+# שליחת המיילים דרך Resend (HTTP API).
+# בלי דומיין משלי, Resend שולח מהכתובת onboarding@resend.dev, שהיא מאומתת (SPF/DKIM),
+# ולכן המייל מגיע לתיבה הראשית ולא לספאם. EMAIL_TO חייב להיות המייל של חשבון ה-Resend.
+RESEND_API_KEY = os.getenv("RESEND_API_KEY")
+RESEND_URL = "https://api.resend.com/emails"
+EMAIL_FROM = os.getenv("EMAIL_FROM", "Portfolio Contact <onboarding@resend.dev>")
 EMAIL_TO = os.getenv("EMAIL_TO")
 
 # רק האתר שלי (ו-localhost לפיתוח) יכולים לשלוח בקשות ל-API
@@ -37,8 +40,8 @@ log = logging.getLogger("portfolio-backend")
 
 # לא מדפיסים כתובות מייל או מפתחות - רק אם ההגדרות קיימות
 log.info(
-    "Config loaded: sendgrid_key=%s email_from=%s email_to=%s",
-    bool(SENDGRID_API_KEY), bool(EMAIL_FROM), bool(EMAIL_TO),
+    "Config loaded: resend_key=%s email_to=%s",
+    bool(RESEND_API_KEY), bool(EMAIL_TO),
 )
 
 app = Flask(__name__)
@@ -97,34 +100,53 @@ def contact():
 
 
 def send_contact_email(name, email, message):
-    content = f"""
-New contact form submission:
+    if not RESEND_API_KEY or not EMAIL_TO:
+        log.error("Email not sent: RESEND_API_KEY or EMAIL_TO is not set")
+        return None
+
+    content = f"""New message from your portfolio contact form
 
 Name: {name}
 Email: {email}
 
 Message:
 {message}
+
+(Reply to this email to answer {name} directly.)
 """
 
-    mail_obj = Mail(
-        from_email=EMAIL_FROM,
-        to_emails=EMAIL_TO,
-        subject=f"New message from {name}",
-        plain_text_content=content,
-    )
-    mail_obj.reply_to = email
+    payload = {
+        "from": EMAIL_FROM,
+        "to": [EMAIL_TO],
+        "subject": f"Portfolio contact: {name}",
+        "text": content,
+        # לחיצה על Reply עונה ישירות לשולח
+        "reply_to": email,
+    }
 
     try:
-        sg = SendGridAPIClient(SENDGRID_API_KEY)
-        response = sg.send(mail_obj)
-        log.info("SendGrid status: %s", response.status_code)
-        return response.status_code
-
-    except Exception as e:
+        response = requests.post(
+            RESEND_URL,
+            json=payload,
+            headers={"Authorization": f"Bearer {RESEND_API_KEY}"},
+            timeout=15,
+        )
+    except requests.RequestException as e:
         # רק סוג השגיאה, בלי פרטי ההודעה
         log.error("Error sending email: %s", type(e).__name__)
         return None
+
+    if response.status_code >= 300:
+        # קוד השגיאה של Resend ושם השגיאה (למשל validation_error) - בלי תוכן ההודעה
+        try:
+            error_name = response.json().get("name", "unknown")
+        except ValueError:
+            error_name = "unknown"
+        log.error("Resend rejected the email: status=%s error=%s", response.status_code, error_name)
+        return None
+
+    log.info("Email sent via Resend: status=%s", response.status_code)
+    return response.status_code
 
 
 if __name__ == "__main__":
