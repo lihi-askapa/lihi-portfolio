@@ -16,14 +16,15 @@ My personal portfolio site. It covers my work as a Site Reliability Engineer, my
 | Part | Tech | Hosting |
 |---|---|---|
 | Frontend | HTML, CSS, vanilla JavaScript, Three.js | Render (static site) |
-| Backend ([`portfolio_backend/`](portfolio_backend/portfolio_backend)) | Python, Flask, SendGrid, Gunicorn | Render (web service) |
+| Backend ([`portfolio_backend/`](portfolio_backend/portfolio_backend)) | Python, Flask, Resend email API, Gunicorn | Render (web service) |
 
 The `/contact` endpoint is a REST API with built-in safeguards:
 - **CORS** allows requests only from the site's own origin (and localhost for development).
 - **Input validation**: required fields, length limits, email format, and newline stripping to block email header injection.
 - **Request size limit** of 16 KB.
 - **Privacy-safe logging**: the logs record that a message arrived, but never names, email addresses, message content or keys.
-- **Secrets** come from environment variables (`SENDGRID_API_KEY`, `EMAIL_FROM`, `EMAIL_TO`) and are never committed.
+- **Authenticated delivery**: mail is sent through the Resend API from a verified sender (SPF/DKIM), so it lands in the inbox instead of spam, and Reply goes straight to the visitor.
+- **Secrets** come from environment variables (`RESEND_API_KEY`, `EMAIL_TO`) and are never committed.
 
 ## Run locally
 
@@ -34,6 +35,6 @@ python -m http.server 5500
 # Backend
 cd portfolio_backend/portfolio_backend
 pip install -r requirements.txt
-export SENDGRID_API_KEY=... EMAIL_FROM=... EMAIL_TO=...
+export RESEND_API_KEY=... EMAIL_TO=...
 python app.py   # http://127.0.0.1:5000
 ```
