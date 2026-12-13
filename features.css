@@ -183,10 +183,25 @@ body.oncall h1,body.oncall h2,body.oncall h3{font-family:var(--mono)!important}
 [dir=rtl] .arrow-down{margin-left:0;margin-right:6px}
 
 @media(max-width:900px){
-  .nf-pipe{grid-template-columns:1fr;gap:18px}.nf-pipe::before{display:none}
+  /* header: language + settings live in the hamburger menu on phones */
+  .navbar .nf-tools{display:none}
+  #nfXp{background:rgba(18,11,36,.85);height:26px;padding:0 12px}
+  /* level map: three compact nodes in one row */
+  .nf-pipe{gap:6px;padding:0 8px}
+  .nf-pipe::before{top:28px;left:18%;right:18%}
+  .nf-ic{width:52px;height:52px;font-size:20px;border-width:3px}
+  .nf-node .t{font-size:13px;line-height:1.25}
+  .nf-node .d{display:none}
+  .nf-node .dur{font-size:10px;padding:1px 7px}
+  .nf-stars{font-size:11px;min-height:14px}
+  .nf-loghead{font-size:12px}
   .nf-stat{display:none}
-  #nfPager{inset-inline-start:16px;width:auto}
-  #nfXp{top:64px}
+  /* pull request: compact, above the accessibility button */
+  #nfPager{inset-inline:12px;bottom:84px;width:auto;padding:12px 14px}
+  #nfPager p{display:none}
+  #nfPager h4{font-size:14px}
+  #nfToasts{inset-inline-start:12px;bottom:84px}
+  .nf-toast{min-width:0}
 }
 @media(prefers-reduced-motion:reduce){
   .nf-stat,#nfBee svg,#nfBee .wing,.nf-stage.run .nf-ic,.nf-toast{animation:none!important}
