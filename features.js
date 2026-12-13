@@ -220,7 +220,8 @@
     if (sessionStorage.getItem("nf-pr")) { setTimeout(flyAway, 5000); return; }
     setTimeout(() => {
       bee.classList.toggle("flip", !rtl() ? false : true);
-      bee.style.left = rtl() ? "40px" : "calc(100% - 120px)"; bee.style.top = "calc(100% - 250px)";
+      const small = innerWidth < 900;
+      bee.style.left = rtl() ? "40px" : "calc(100% - " + (small ? 100 : 120) + "px)"; bee.style.top = "calc(100% - " + (small ? 230 : 250) + "px)";
       setTimeout(() => { $("#nfPager").classList.add("show"); sessionStorage.setItem("nf-pr", "1"); }, 1500);
     }, 9000);
   }
