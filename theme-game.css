@@ -1,0 +1,963 @@
+/* =========================================================
+   THEME: GAME UI ("arcade / cozy game")
+   Loaded AFTER style.css + a11y.css and BEFORE features.css.
+   Pure restyle: no HTML changes, no content removed.
+
+   Scope: #about (skills puzzle), #education, #projects,
+          #riddles, #contact, .footer
+   Not touched: .navbar, #mobileMenu, .hero/#home, #experience,
+                anything nf-* (owned by features.css).
+
+   Notes
+   - .puzzle-skill transform/translate is written inline by JS
+     (drag + reassemble), so this file never sets transform,
+     mask, size or position on puzzle pieces.
+   - a11y.css high-contrast mode uses
+     "html.a11y-contrast #site-wrapper *" + !important; every
+     !important here (only where style.css already forces it)
+     uses a weaker selector, so high contrast still wins.
+========================================================= */
+
+:root {
+  --g-bg: #120b24;
+  --g-panel: #1d1436;
+  --g-panel-2: #271b47;
+  --g-honey: #ffc93c;
+  --g-honey-dark: #d99a00;
+  --g-pink: #f32e90;
+  --g-pink-dark: #b81d68;
+  --g-purple: #a855f7;
+  --g-purple-dark: #7a2fd0;
+  --g-mint: #3ddc97;
+  --g-mint-dark: #1f9e68;
+  --g-sky: #4cc9f0;
+  --g-text: #f4f1ff;
+  --g-muted: #b9b0d9;
+  --g-radius: 20px;
+  --g-font-head: "Fredoka", "Rubik", system-ui, sans-serif;
+  --g-font-body: "Nunito", "Rubik", system-ui, sans-serif;
+
+  /* helpers */
+  --g-ink: #120b24;                         /* dark text on bright fills */
+  --g-border: 2px solid rgba(255, 255, 255, 0.08);
+  --g-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+  --g-shadow-hover: 0 10px 0 rgba(0, 0, 0, 0.35);
+  --g-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+
+/* =========================================================
+   SHARED: section fonts + titles
+========================================================= */
+
+#about,
+#education,
+#projects,
+#riddles,
+#contact,
+.footer {
+  font-family: var(--g-font-body);
+  color: var(--g-text);
+}
+
+.skills-title,
+.education-title,
+.projects-title,
+.riddles-title,
+.contact-title {
+  margin-block-start: 12px;                /* room for the "LEVEL n" pill */
+  font-family: var(--g-font-head);
+  font-weight: 700;
+  font-size: clamp(34px, 5vw, 48px);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--g-text);
+  text-align: center;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+#about h3,
+#education h3,
+#projects h3,
+#riddles h3,
+#contact h3 {
+  font-family: var(--g-font-head);
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   1. SKILLS (#about) – puzzle
+========================================================= */
+
+.skills-tagline {
+  font-family: var(--g-font-head);
+  font-weight: 600;
+  /* brighter gradient: every stop keeps >= 4.5:1 on the dark page */
+  background-image: linear-gradient(
+    90deg,
+    var(--g-honey),
+    #ff8fc6,
+    var(--g-sky),
+    var(--g-mint),
+    var(--g-honey)
+  );
+  background-size: 400%;
+}
+
+.puzzle-hint {
+  font-family: var(--g-font-body);
+  font-weight: 700;
+  color: var(--g-muted);
+}
+
+/* Pieces: colour + type only (shape/position/drag untouched) */
+.puzzle-skill {
+  background-color: var(--g-pink-dark);
+  /* soft "toy plastic" shading inside the masked shape */
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(0, 0, 0, 0) 70%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+}
+
+.puzzle-skill[data-color="1"] { background-color: var(--g-honey); }
+.puzzle-skill[data-color="2"] { background-color: var(--g-purple-dark); }
+
+.puzzle-skill .text {
+  font-family: var(--g-font-head);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* honey pieces get dark ink for contrast */
+.puzzle-skill[data-color="1"] .text {
+  color: var(--g-ink);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.puzzle-skill:hover { filter: brightness(1.08) saturate(1.05); }
+.puzzle-skill.dragging { filter: brightness(1.12); }
+
+/* "Reassemble the puzzle" – chunky pink button */
+.puzzle-reset {
+  padding: 0.65rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--g-font-head);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--g-ink);
+  background: var(--g-pink);
+  box-shadow: 0 5px 0 var(--g-pink-dark);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+.puzzle-reset:hover {
+  background: var(--g-pink);
+  filter: brightness(1.08);
+}
+
+.puzzle-reset:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--g-pink-dark);
+}
+
+.puzzle-reset:focus-visible {
+  outline: 3px solid var(--g-honey);
+  outline-offset: 3px;
+}
+
+/* "See it in 3D →" – chunky honey button */
+.skills-3d-link {
+  padding: 0.6rem 1.5rem;
+  font-family: var(--g-font-head);
+  font-weight: 700;
+  color: var(--g-ink);
+  background: var(--g-honey);
+  box-shadow: 0 5px 0 var(--g-honey-dark);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+.skills-3d-link:hover { filter: brightness(1.06); }
+
+.skills-3d-link:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--g-honey-dark);
+}
+
+.skills-3d-link:focus-visible {
+  outline: 3px solid var(--g-text);
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   2. EDUCATION
+========================================================= */
+
+.computer-science-courses {
+  font-family: var(--g-font-head);
+  font-weight: 600;
+  color: var(--g-muted);
+}
+
+/* filter chips = toggle buttons */
+.edu-tab {
+  padding: 0.5rem 1.05rem;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  font-family: var(--g-font-head);
+  font-weight: 600;
+  color: var(--g-text);
+  background: var(--g-panel-2);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease,
+    background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.edu-tab span {
+  font-weight: 700;
+  color: var(--g-text);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.edu-tab:hover {
+  color: var(--g-text);
+  border-color: var(--g-honey);
+}
+
+.edu-tab:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.edu-tab[aria-selected="true"] {
+  color: var(--g-ink);
+  background: var(--g-honey);
+  border-color: var(--g-honey);
+  box-shadow: 0 4px 0 var(--g-honey-dark);
+}
+
+.edu-tab[aria-selected="true"] span {
+  color: var(--g-honey);
+  background: var(--g-ink);
+}
+
+.edu-tab:focus-visible {
+  outline: 3px solid var(--g-honey);
+  outline-offset: 3px;
+}
+
+.education-grid {
+  border-bottom: 2px dashed rgba(168, 85, 247, 0.35);
+}
+
+/* course cards = toy cards */
+.edu-card {
+  border: var(--g-border);
+  border-radius: var(--g-radius);
+  background: var(--g-panel);
+  box-shadow: var(--g-shadow);
+  transition: transform 0.2s var(--g-ease-pop), box-shadow 0.2s ease,
+    border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.edu-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 201, 60, 0.45);
+  background: var(--g-panel);
+  box-shadow: var(--g-shadow-hover);
+}
+
+.edu-card h3 {
+  font-size: 1.12rem;
+  color: var(--g-text);
+}
+
+.edu-card p {
+  color: var(--g-muted);
+}
+
+.edu-badge {
+  font-family: var(--g-font-head);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--g-sky);
+  border: 2px solid rgba(76, 201, 240, 0.45);
+  background: rgba(76, 201, 240, 0.08);
+}
+
+/* grade = score badge */
+.edu-grade {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-family: var(--g-font-head);
+  font-weight: 700;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--g-ink);
+  background: var(--g-honey);
+  box-shadow: 0 3px 0 var(--g-honey-dark);
+}
+
+/* GPA / degree panels */
+.degree-summary {
+  border: var(--g-border);
+  border-radius: var(--g-radius);
+  background: var(--g-panel);
+  box-shadow: var(--g-shadow);
+}
+
+.degree-text h3 {
+  color: var(--g-text);
+}
+
+.degree-text p {
+  color: var(--g-muted);
+  font-weight: 700;
+}
+
+.degree-summary .gpa-highlight {
+  display: inline-block;
+  margin-inline-start: 0.3rem;
+  padding: 0.1rem 0.75rem;
+  border-radius: 999px;
+  font-family: var(--g-font-head);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--g-ink);
+  background: var(--g-mint);
+  box-shadow: 0 3px 0 var(--g-mint-dark);
+}
+
+.degree-progress-labels {
+  font-weight: 700;
+  color: var(--g-muted);
+}
+
+.degree-summary .degree-percent {
+  font-family: var(--g-font-head);
+  font-weight: 700;
+  color: var(--g-honey);
+}
+
+/* XP bar */
+.degree-progress-bar {
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  background: var(--g-panel-2);
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.degree-progress-fill {
+  background-color: var(--g-honey);
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.22) 0 8px,
+      rgba(255, 255, 255, 0) 8px 16px
+    ),
+    linear-gradient(90deg, var(--g-pink), var(--g-honey));
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+}
+
+.degree-progress-fill.full {
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.22) 0 8px,
+      rgba(255, 255, 255, 0) 8px 16px
+    ),
+    linear-gradient(90deg, var(--g-mint-dark), var(--g-mint));
+}
+
+
+/* =========================================================
+   3. PROJECTS
+========================================================= */
+
+.project-card {
+  border: var(--g-border);
+  border-radius: var(--g-radius);
+  background: var(--g-panel);
+  box-shadow: var(--g-shadow);
+  /* keep the scroll-reveal (opacity/transform 0.9s); the hover lift uses
+     the separate `translate` property so the two never fight */
+  transition: opacity 0.9s ease, transform 0.9s ease,
+    translate 0.25s var(--g-ease-pop), box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+  translate: 0 -4px;
+  box-shadow: var(--g-shadow-hover);
+}
+
+.project-card::before { display: none; }
+
+/* faint dotted "game board" pattern instead of the grid */
+.project-overlay-grid {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.08) 1.2px,
+    transparent 1.6px
+  );
+  background-size: 22px 22px;
+  opacity: 1;
+  mix-blend-mode: normal;
+}
+
+.project-header h3 {
+  font-size: 1.45rem;
+  color: var(--g-text);
+}
+
+.project-subtitle {
+  color: var(--g-muted);
+}
+
+.project-badge {
+  padding: 0.3rem 0.9rem;
+  border: 0;
+  font-family: var(--g-font-head);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--g-ink);
+  background: var(--g-mint);
+  box-shadow: 0 3px 0 var(--g-mint-dark);
+}
+
+.project-main,
+.project-meta {
+  color: var(--g-text);
+}
+
+.project-main strong {
+  color: var(--g-honey);
+}
+
+.project-points li {
+  padding-left: 0;
+  padding-inline-start: 1.4rem;
+}
+
+/* bullet = little honey gem */
+.project-points li::before {
+  left: auto;
+  inset-inline-start: 0;
+  top: 0.45rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  rotate: 45deg;
+  background: var(--g-honey);
+  box-shadow: 0 2px 0 var(--g-honey-dark);
+}
+
+.meta-block {
+  padding: 0.7rem 0.9rem;
+  border-radius: 14px;
+  background: var(--g-panel-2);
+  border: 2px solid rgba(255, 255, 255, 0.06);
+}
+
+.meta-label {
+  font-family: var(--g-font-head);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--g-sky);
+}
+
+.meta-value {
+  font-weight: 700;
+}
+
+/* tech tags = little chunky tokens, cycling colours */
+.meta-tags span {
+  padding: 0.2rem 0.65rem;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--g-font-head);
+  font-weight: 600;
+  color: var(--g-ink);
+  background: var(--g-sky);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.meta-tags span:nth-child(4n + 2) { background: var(--g-honey); }
+.meta-tags span:nth-child(4n + 3) { background: var(--g-mint); }
+.meta-tags span:nth-child(4n + 4) { background: #ff8fc6; }
+
+/* project buttons */
+.project-btn {
+  border: 0;
+  font-family: var(--g-font-head);
+  font-weight: 700;
+  color: var(--g-ink);
+  background: var(--g-pink);
+  box-shadow: 0 5px 0 var(--g-pink-dark);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+.project-btn:hover {
+  background: var(--g-pink);
+  filter: brightness(1.08);
+}
+
+.project-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--g-pink-dark);
+}
+
+.project-btn.secondary-btn {
+  color: var(--g-text);
+  background: var(--g-panel-2);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45);
+}
+
+.project-btn.secondary-btn:hover {
+  background: #33245c;
+  filter: none;
+}
+
+.project-btn.secondary-btn:active {
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.project-btn:focus-visible {
+  outline: 3px solid var(--g-honey);
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   4. RIDDLES
+========================================================= */
+
+.riddles-intro,
+.riddles-try {
+  color: var(--g-muted);
+}
+
+.riddles-try {
+  font-weight: 700;
+}
+
+/* stats = score panels */
+.riddle-stat {
+  border: var(--g-border);
+  border-radius: var(--g-radius);
+  background: var(--g-panel);
+  box-shadow: var(--g-shadow);
+}
+
+.riddle-stat-num {
+  font-family: var(--g-font-head);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--g-honey);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.riddle-stat:nth-child(2) .riddle-stat-num { color: var(--g-mint); }
+.riddle-stat:nth-child(3) .riddle-stat-num { color: var(--g-sky); }
+
+.riddle-stat-label {
+  font-weight: 700;
+  color: var(--g-muted);
+}
+
+/* riddle cards */
+.riddle-card {
+  border: var(--g-border);
+  border-radius: var(--g-radius);
+  background: var(--g-panel);
+  box-shadow: var(--g-shadow);
+  color: var(--g-text);
+  transition: transform 0.2s var(--g-ease-pop), box-shadow 0.2s ease;
+}
+
+.riddle-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--g-shadow-hover);
+}
+
+.riddle-card h3 {
+  font-size: 1.3rem;
+  color: var(--g-text);
+}
+
+.riddle-card strong {
+  color: var(--g-honey);
+}
+
+.riddle-tag {
+  font-family: var(--g-font-head);
+  font-weight: 700;
+  color: var(--g-ink);
+  background: var(--g-sky);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.riddle-level {
+  font-weight: 700;
+  color: var(--g-muted);
+}
+
+/* code */
+.riddle-card code {
+  color: var(--g-honey);
+  background: var(--g-bg);
+  border-radius: 6px;
+}
+
+.riddle-code {
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  border-top: 6px solid var(--g-purple-dark);
+  border-radius: 14px;
+  background: var(--g-bg);
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.riddle-code code {
+  color: var(--g-text);
+  background: none;
+}
+
+.riddle-list {
+  padding-left: 0;
+  padding-inline-start: 1.2rem;
+}
+
+.riddle-list li::marker {
+  color: var(--g-honey);
+}
+
+.riddle-big {
+  font-family: var(--g-font-head);
+  font-weight: 700;
+  color: var(--g-text);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.riddle-q {
+  display: inline-block;
+  min-width: 1.6em;
+  border-radius: 10px;
+  color: var(--g-ink);
+  background: var(--g-honey);
+  box-shadow: 0 3px 0 var(--g-honey-dark);
+  text-shadow: none;
+}
+
+/* answer reveal (<details>) */
+.riddle-answer {
+  border: 2px dashed rgba(255, 201, 60, 0.45);
+  border-radius: 16px;
+  background: var(--g-panel-2);
+}
+
+.riddle-answer summary {
+  font-family: var(--g-font-head);
+  font-weight: 700;
+  color: var(--g-honey);
+  border-radius: 14px;
+}
+
+.riddle-answer summary:hover {
+  color: #ffd76b;
+}
+
+.riddle-answer summary:focus-visible {
+  outline: 3px solid var(--g-honey);
+  outline-offset: 2px;
+}
+
+/* revealed = "correct" mint state */
+.riddle-answer[open] {
+  border-style: solid;
+  border-color: var(--g-mint);
+  animation: g-bounce 0.45s var(--g-ease-pop);
+}
+
+.riddle-answer[open] summary {
+  color: var(--g-mint);
+}
+
+.riddle-answer p {
+  color: var(--g-text);
+}
+
+.riddle-link {
+  font-weight: 700;
+  color: var(--g-sky);
+}
+
+/* Optional answer-checking states (hooks for inputs/feedback if added
+   later by JS; nothing in the current HTML uses them) */
+.riddle-card input[type="text"],
+.riddle-card input[type="number"] {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  font: inherit;
+  color: var(--g-text);
+  background: var(--g-panel-2);
+}
+
+.riddle-card input[type="text"]:focus-visible,
+.riddle-card input[type="number"]:focus-visible {
+  outline: none;
+  border-color: var(--g-honey);
+  box-shadow: 0 0 0 3px rgba(255, 201, 60, 0.35);
+}
+
+.riddle-card .is-correct,
+.riddle-card [data-state="correct"] {
+  color: var(--g-ink);
+  background: var(--g-mint);
+  border-color: var(--g-mint-dark);
+  animation: g-bounce 0.45s var(--g-ease-pop);
+}
+
+.riddle-card .is-wrong,
+.riddle-card [data-state="wrong"] {
+  color: #ffffff;
+  background: var(--g-pink-dark);
+  border-color: var(--g-pink);
+  animation: g-shake 0.4s ease;
+}
+
+/* CTA button in this section only (hero .btn.primary untouched) */
+#riddles .riddles-cta .btn.primary {
+  border: 0;
+  font-family: var(--g-font-head);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--g-ink);
+  background: var(--g-honey);
+  box-shadow: 0 5px 0 var(--g-honey-dark);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+#riddles .riddles-cta .btn.primary:hover {
+  transform: none;
+  filter: brightness(1.06);
+}
+
+#riddles .riddles-cta .btn.primary:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--g-honey-dark);
+}
+
+#riddles .riddles-cta .btn.primary:focus-visible {
+  outline: 3px solid var(--g-text);
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   5. CONTACT
+========================================================= */
+
+.contact-subtitle {
+  font-weight: 700;
+  color: var(--g-muted);
+}
+
+.contact-form {
+  border: var(--g-border);
+  border-radius: var(--g-radius);
+  background: var(--g-panel);
+  box-shadow: var(--g-shadow);
+  backdrop-filter: none;
+}
+
+.form-group {
+  text-align: start;
+}
+
+.form-group label {
+  font-family: var(--g-font-head);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--g-text);
+}
+
+.form-group input,
+.form-group textarea {
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  font-family: var(--g-font-body);
+  font-weight: 600;
+  color: var(--g-text);
+  background: var(--g-panel-2);
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--g-muted);
+  opacity: 1;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--g-honey);
+  box-shadow: 0 0 0 3px rgba(255, 201, 60, 0.35);
+}
+
+/* style.css forces these with !important, so we have to as well.
+   "#contact .contact-btn" stays weaker than the a11y high-contrast
+   selector, so that mode still overrides it. */
+#contact .contact-btn {
+  min-width: 220px;
+  border: 0;
+  border-color: transparent !important;
+  font-family: var(--g-font-head);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--g-ink);
+  background: var(--g-pink) !important;
+  box-shadow: 0 5px 0 var(--g-pink-dark) !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+#contact .contact-btn:hover {
+  filter: brightness(1.08);
+}
+
+#contact .contact-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--g-pink-dark) !important;
+}
+
+#contact .contact-btn:focus-visible {
+  outline: 3px solid var(--g-honey);
+  outline-offset: 3px;
+}
+
+#contact .contact-btn:disabled {
+  filter: grayscale(0.4);
+}
+
+/* status text colour is set inline by JS; we only add the pill */
+.form-status {
+  font-family: var(--g-font-head);
+  font-weight: 600;
+}
+
+.form-status:not(:empty) {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: var(--g-panel);
+  border: var(--g-border);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+  animation: g-bounce 0.45s var(--g-ease-pop);
+}
+
+
+/* =========================================================
+   6. FOOTER
+========================================================= */
+
+.footer {
+  margin-block-start: 2rem;
+  padding: 1.6rem 1.2rem 2rem;
+  border-top: 2px dashed rgba(168, 85, 247, 0.3);
+  font-weight: 700;
+  color: var(--g-muted);
+  opacity: 1;
+}
+
+.footer a {
+  color: var(--g-sky);
+  text-underline-offset: 3px;
+}
+
+.footer a:focus-visible {
+  outline: 3px solid var(--g-honey);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.footer .signature-name {
+  color: var(--g-honey);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes g-bounce {
+  0%   { transform: scale(0.96); }
+  55%  { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+@keyframes g-shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-4px); }
+  75%      { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .riddle-answer[open],
+  .form-status:not(:empty),
+  .riddle-card .is-correct,
+  .riddle-card [data-state="correct"],
+  .riddle-card .is-wrong,
+  .riddle-card [data-state="wrong"] {
+    animation: none;
+  }
+
+  .edu-card:hover,
+  .riddle-card:hover,
+  .project-card:hover {
+    translate: none;
+  }
+
+  .edu-card,
+  .riddle-card,
+  .edu-tab,
+  .puzzle-reset,
+  .skills-3d-link,
+  .project-btn,
+  #riddles .riddles-cta .btn.primary,
+  #contact .contact-btn {
+    transition: none;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+  .skills-title,
+  .education-title,
+  .projects-title,
+  .riddles-title,
+  .contact-title {
+    font-size: clamp(30px, 8vw, 38px);
+  }
+
+  .edu-tab {
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+  }
+}
