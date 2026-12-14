@@ -111,11 +111,11 @@ html[lang=he] body{font-family:"Rubik",var(--g-font-body)}
 .nf-stage.done .nf-ic{background:var(--g-mint);border-color:#8ff0c4;color:#062016;box-shadow:0 6px 0 var(--g-mint-dark)}
 .nf-stage.open .nf-ic{transform:scale(1.12);outline:4px solid rgba(255,201,60,.35);outline-offset:4px}
 @keyframes nfBounce{to{transform:translateY(-8px)}}
-.nf-node .t{font:700 16px var(--g-font-head)}
-.nf-node .d{font-size:13px;color:var(--g-muted)}
-.nf-node .dur{font:700 11px var(--g-font-head);color:#241a00;background:var(--g-honey);border-radius:999px;padding:2px 9px}
+.nf-node .t{font:700 clamp(17px,1.5vw,22px) var(--g-font-head)}
+.nf-node .d{font-size:clamp(14px,1.1vw,16px);color:var(--g-muted)}
+.nf-node .dur{font:700 clamp(12px,.95vw,14px) var(--g-font-head);color:#241a00;background:var(--g-honey);border-radius:999px;padding:3px 11px}
 .nf-stars{font-size:14px;letter-spacing:2px;min-height:18px;color:var(--g-honey)}
-.nf-loghead{max-width:960px;margin:0 auto 10px;padding:0 20px;font:700 13px var(--g-font-head);color:var(--g-muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nf-loghead{max-width:960px;margin:0 auto 10px;padding:0 20px;font:700 clamp(14px,1.1vw,16px) var(--g-font-head);color:var(--g-muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .nf-rerun{margin:18px auto 0;display:flex}
 #experience.nf-piped .timeline::before,#experience.nf-piped .timeline-dot{display:none}
 #experience.nf-piped .timeline-item{display:none;padding:0!important;margin:0 auto!important;width:auto!important;left:auto!important;max-width:960px}
