@@ -50,7 +50,10 @@
   };
   const LEVELS = [["#about", 1], ["#experience", 2], ["#education", 3], ["#projects", 4], ["#riddles", 5], ["#contact", "boss"]];
 
-  let lang = localStorage.getItem("site-lang") || ((navigator.language || "").startsWith("he") ? "he" : "en");
+  /* English by default. A language switch lasts for this visit (tab) only. */
+  try { localStorage.removeItem("site-lang"); } catch (e) {}
+  let lang = sessionStorage.getItem("site-lang") === "he" ? "he" : "en";
+  const GPA = "91.83";
   const t = k => T[lang][k];
 
   /* ---------- i18n for the existing site (dictionary in i18n-he.js) ---------- */
@@ -143,7 +146,7 @@
     $("#mobileMenu").appendChild(make());
     $$(".nf-gear").forEach(g => (g.onclick = e => { e.stopPropagation(); const m = g.nextElementSibling; const o = !m.classList.contains("open"); $$(".nf-menu").forEach(x => x.classList.remove("open")); m.classList.toggle("open", o); }));
     document.addEventListener("click", e => { if (!e.target.closest(".nf-tools")) $$(".nf-menu").forEach(x => x.classList.remove("open")); });
-    $$(".nf-lang-btn").forEach(b => (b.onclick = () => { lang = lang === "he" ? "en" : "he"; localStorage.setItem("site-lang", lang); applyLang(); unlock("polyglot"); }));
+    $$(".nf-lang-btn").forEach(b => (b.onclick = () => { lang = lang === "he" ? "en" : "he"; sessionStorage.setItem("site-lang", lang); applyLang(); unlock("polyglot"); }));
     $$(".nf-theme-btn").forEach(b => (b.onclick = () => { const on = document.body.classList.toggle("oncall"); $$(".nf-theme-btn .sw").forEach(x => x.classList.toggle("on", on)); if (on) unlock("night"); }));
     $$(".nf-term-btn").forEach(b => (b.onclick = () => { $$(".nf-menu").forEach(x => x.classList.remove("open")); toggleTerm(true); }));
 
@@ -184,7 +187,7 @@
   function setupHeroStats() {
     const w = $(".hero-photo-wrapper"); if (!w) return;
     const add = (cls, val, key) => { const s = document.createElement("div"); s.className = "nf-stat " + cls; s.setAttribute("data-nf", ""); s.innerHTML = "<b></b><span></span>"; s.querySelector("b").textContent = val; s.querySelector("span").setAttribute("data-nf-t", key); w.appendChild(s); };
-    add("s1", "91.83", "stat1"); add("s2", "35+", "stat2"); add("s3", "7d→2d", "stat3");
+    add("s1", GPA, "stat1"); add("s2", "35+", "stat2"); add("s3", "7d→2d", "stat3");
   }
 
   /* ---------- the bee ---------- */
@@ -202,6 +205,16 @@
       '<circle cx="51" cy="9" r="2.2" fill="#241a00"/><circle cx="61" cy="12" r="2.2" fill="#241a00"/>';
   }
   let bee, bubble;
+  /* keep the bee + its speech bubble inside the viewport and below the fixed header/XP bar */
+  const topSafe = () => { const xp = $("#nfXp"); return xp ? xp.getBoundingClientRect().bottom : 72; };
+  function placeBee(x, y, noBubble) {
+    const W = 76, H = 66, m = 8, rtl = document.documentElement.dir === "rtl";
+    const bw = noBubble ? 0 : bubble.offsetWidth || 160, bh = noBubble ? 0 : bubble.offsetHeight || 30;
+    const bL = noBubble ? 0 : rtl ? W - 40 - bw : 40, bR = bL + bw; /* bubble edges relative to the bee */
+    x = Math.max(m - Math.min(0, bL), Math.min(innerWidth - m - Math.max(W, bR), x));
+    y = Math.max(topSafe() + bh + m, Math.min(innerHeight - H - m, y));
+    bee.style.left = x + "px"; bee.style.top = y + "px";
+  }
   function setupBee() {
     bee = document.createElement("div"); bee.id = "nfBee"; bee.setAttribute("aria-hidden", "true"); bee.setAttribute("data-nf", "");
     bee.innerHTML = '<div class="bubble" data-nf-t="hiBee"></div><svg viewBox="0 0 64 56">' + beeSvgInner() + "</svg>";
@@ -212,16 +225,21 @@
     setTimeout(() => {
       const ph = $(".hero-photo").getBoundingClientRect();
       bee.classList.toggle("flip", rtl());
-      bee.style.left = (rtl() ? ph.right + 30 : ph.left - 120) + "px"; bee.style.top = (ph.top - 60) + "px";
+      /* next to the photo if it is on screen, otherwise in the top corner of what the visitor sees */
+      if (ph.bottom > topSafe() + 40 && ph.top < innerHeight - 80) placeBee(rtl() ? ph.right + 30 : ph.left - 120, ph.top - 60);
+      else placeBee(rtl() ? innerWidth : 0, 0);
       setTimeout(() => bubble.classList.add("show"), 1500);
       setTimeout(() => bubble.classList.remove("show"), 4300);
     }, 700);
     /* 2. deliver the pull request */
     if (sessionStorage.getItem("nf-pr")) { setTimeout(flyAway, 5000); return; }
     setTimeout(() => {
-      bee.classList.toggle("flip", !rtl() ? false : true);
-      const small = innerWidth < 900;
-      bee.style.left = rtl() ? "40px" : "calc(100% - " + (small ? 100 : 120) + "px)"; bee.style.top = "calc(100% - " + (small ? 230 : 250) + "px)";
+      bee.classList.toggle("flip", rtl());
+      /* land on the top edge of the pull-request card (its final, un-animated box), without covering its text */
+      const pr = $("#nfPager"), cs = getComputedStyle(pr), w = pr.offsetWidth, h = pr.offsetHeight;
+      const left = cs.left !== "auto" ? parseFloat(cs.left) : innerWidth - parseFloat(cs.right) - w;
+      const top = innerHeight - parseFloat(cs.bottom) - h;
+      placeBee(rtl() ? left + 6 : left + w - 82, top - 60, true);
       setTimeout(() => { $("#nfPager").classList.add("show"); sessionStorage.setItem("nf-pr", "1"); }, 1500);
     }, 9000);
   }
@@ -309,9 +327,9 @@
     out = $("#nfOut"); tin = $("#nfIn");
     const CMD = {
       help: () => "commands: whoami · ls projects · docker ps · git log · cat resume.pdf · achievements · sudo hire lihi · lang · theme · clear · exit",
-      whoami: () => "lihi askapa — DevOps / SRE @ Check Point · CS student @ HIT (GPA 91.83) · ex-Unit 9900 officer",
+      whoami: () => "lihi askapa — DevOps / SRE @ Check Point · CS student @ HIT (GPA " + GPA + ") · ex-Unit 9900 officer",
       "ls projects": () => { toggleTerm(false); location.hash = "#projects"; return "opening ./projects …"; },
-      "docker ps": () => "CONTAINER   IMAGE              STATUS\nwaf-ai      lihi/waf-ai:4.0    Up · tickets 7d → 2d\nhealth      lihi/health:2.8    Up · 44/44 tests passing\nlearning    hit/cs:year-3      Up · GPA 91.83",
+      "docker ps": () => "CONTAINER   IMAGE              STATUS\nwaf-ai      lihi/waf-ai:4.0    Up · tickets 7d → 2d\nhealth      lihi/health:2.8    Up · 44/44 tests passing\nlearning    hit/cs:year-3      Up · GPA " + GPA,
       "git log": () => "2026  feat: SRE @ Check Point\n2025  feat: DevOps student @ Check Point\n2021  init: Unit 9900 — officer & full-stack dev",
       "cat resume.pdf": () => { window.open("images/Lihi_Askapa_resume_DevOps.pdf", "_blank"); return "opening resume…"; },
       achievements: () => "🏆 " + got.size + "/" + Object.keys(ACH_ICON).length + "\n" + Object.keys(ACH_ICON).map(k => (got.has(k) ? "✓ " : "· ") + T.en.a[k]).join("\n"),

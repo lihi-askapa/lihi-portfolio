@@ -137,6 +137,9 @@ html[lang=he] body{font-family:"Rubik",var(--g-font-body)}
 #nfPager button.ack{background:var(--g-mint);color:#062016;box-shadow:0 4px 0 var(--g-mint-dark)}
 #nfPager button:active{transform:translateY(4px);box-shadow:none}
 
+/* keep the PR card / toasts clear of the accessibility button (fixed bottom-right in both directions) */
+html:not([dir=rtl]) #nfPager,[dir=rtl] #nfToasts{bottom:92px}
+
 /* ---------- achievement toast ---------- */
 #nfToasts{position:fixed;bottom:24px;inset-inline-start:24px;z-index:75;display:flex;flex-direction:column;gap:10px;pointer-events:none}
 .nf-toast{display:flex;align-items:center;gap:12px;background:var(--g-panel);border:3px solid var(--g-honey);border-radius:18px;padding:10px 16px 10px 12px;box-shadow:0 6px 0 var(--g-honey-dark);animation:nfToast 3.6s ease forwards;min-width:240px}
@@ -160,8 +163,8 @@ html[lang=he] body{font-family:"Rubik",var(--g-font-body)}
 .nf-kbd{border:2px solid rgba(255,255,255,.2);border-radius:6px;padding:0 6px;font-family:var(--mono);font-size:12px;box-shadow:0 2px 0 rgba(0,0,0,.4)}
 
 /* ---------- hidden terminal ---------- */
-#nfTerm{position:fixed;left:0;right:0;bottom:0;height:min(420px,60vh);z-index:10000;background:rgba(8,5,18,.97);border-top:3px solid var(--g-honey);transform:translateY(100%);transition:transform .35s;display:flex;flex-direction:column;direction:ltr;text-align:left;color:var(--g-text)}
-#nfTerm.open{transform:none}
+#nfTerm{position:fixed;left:0;right:0;bottom:0;height:min(420px,60vh);z-index:10000;background:rgba(8,5,18,.97);border-top:3px solid var(--g-honey);transform:translateY(100%);visibility:hidden;transition:transform .35s,visibility 0s .35s;display:flex;flex-direction:column;direction:ltr;text-align:left;color:var(--g-text)}
+#nfTerm.open{transform:none;visibility:visible;transition:transform .35s}
 #nfTerm .th{display:flex;justify-content:space-between;padding:10px 18px;font-size:12px;color:var(--g-muted);border-bottom:1px solid rgba(255,255,255,.08);font-family:var(--mono)}
 #nfTerm .out{flex:1;overflow:auto;padding:14px 18px;font-family:var(--mono);font-size:14px;line-height:1.7;white-space:pre-wrap}
 #nfTerm .in{display:flex;gap:8px;padding:10px 18px 16px;font-family:var(--mono);font-size:14px}
