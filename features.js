@@ -95,6 +95,7 @@
     $$("[data-nf-title]").forEach(e => { e.setAttribute("title", t(e.dataset.nfTitle)); e.setAttribute("aria-label", t(e.dataset.nfTitle)); });
     $$(".nf-level").forEach(e => (e.textContent = e.dataset.lv === "boss" ? "★ " + t("boss") + " ★" : t("level") + " " + e.dataset.lv));
     renderPipe(); updateTrophies();
+    if (parked) parkBee(parked); /* move to the other side when the direction flips */
   }
 
   /* ---------- achievements ---------- */
@@ -231,19 +232,26 @@
       setTimeout(() => bubble.classList.add("show"), 1500);
       setTimeout(() => bubble.classList.remove("show"), 4300);
     }, 700);
-    /* 2. deliver the pull request */
-    if (sessionStorage.getItem("nf-pr")) { setTimeout(flyAway, 5000); return; }
+    /* 2. deliver the pull request, then stay parked at the bottom where the card is/was */
+    addEventListener("resize", () => parked && parkBee(parked));
+    if (sessionStorage.getItem("nf-pr")) { setTimeout(() => parkBee("rest"), 5000); return; }
     setTimeout(() => {
-      bee.classList.toggle("flip", rtl());
-      /* land on the top edge of the pull-request card (its final, un-animated box), without covering its text */
-      const pr = $("#nfPager"), cs = getComputedStyle(pr), w = pr.offsetWidth, h = pr.offsetHeight;
-      const left = cs.left !== "auto" ? parseFloat(cs.left) : innerWidth - parseFloat(cs.right) - w;
-      const top = innerHeight - parseFloat(cs.bottom) - h;
-      placeBee(rtl() ? left + 6 : left + w - 82, top - 60, true);
+      parkBee("card");
       setTimeout(() => { $("#nfPager").classList.add("show"); sessionStorage.setItem("nf-pr", "1"); }, 1500);
     }, 9000);
   }
-  function flyAway() { bee.style.top = "-120px"; }
+  /* "card": on the top edge of the PR card (without covering its text); "rest": down where the card sits */
+  let parked = null;
+  function parkBee(mode) {
+    parked = mode;
+    const rtl = document.documentElement.dir === "rtl";
+    bee.classList.toggle("flip", rtl);
+    /* the card's final, un-animated box */
+    const pr = $("#nfPager"), cs = getComputedStyle(pr), w = pr.offsetWidth, h = pr.offsetHeight;
+    const left = cs.left !== "auto" ? parseFloat(cs.left) : innerWidth - parseFloat(cs.right) - w;
+    const top = innerHeight - parseFloat(cs.bottom) - h;
+    placeBee(rtl ? left + 6 : left + w - 82, mode === "card" ? top - 60 : top + h - 66, true);
+  }
 
   /* ---------- pull request ---------- */
   function setupPR() {
@@ -252,7 +260,7 @@
       '<h4 class="ltr" style="text-align:start" data-nf-t="prT"></h4><p data-nf-t="prP"></p>' +
       '<div class="acts"><button type="button" class="ack" data-nf-t="prA"></button><button type="button" class="later" data-nf-t="prR"></button></div>';
     document.body.appendChild(pr);
-    const close = () => { pr.classList.remove("show"); flyAway(); };
+    const close = () => { pr.classList.remove("show"); parkBee("rest"); };
     pr.querySelector(".ack").onclick = () => { close(); unlock("merge"); location.hash = "#contact"; };
     pr.querySelector(".later").onclick = close;
   }
