@@ -7,6 +7,7 @@
 :root{
   --g-bg:#120b24;--g-panel:#1d1436;--g-panel-2:#271b47;
   --g-honey:#ffc93c;--g-honey-dark:#d99a00;--g-pink:#f32e90;--g-pink-dark:#b81d68;
+  --g-pink-cta:#d42079; /* a touch deeper than --g-pink so white button text reaches 4.5:1 */
   --g-purple:#a855f7;--g-purple-dark:#7a2fd0;--g-mint:#3ddc97;--g-mint-dark:#1f9e68;--g-sky:#4cc9f0;
   --g-text:#f4f1ff;--g-muted:#b9b0d9;--g-radius:20px;
   --g-font-head:"Fredoka","Rubik",system-ui,sans-serif;--g-font-body:"Nunito","Rubik",system-ui,sans-serif;
@@ -60,14 +61,14 @@ html[lang=he] body{font-family:"Rubik",var(--g-font-body)}
 
 /* ---------- level pills above section titles ---------- */
 .nf-level{display:block;width:max-content;margin:0 auto 12px;font:700 12px var(--g-font-head);letter-spacing:1.5px;color:#241a00;background:var(--g-honey);padding:5px 14px;border-radius:999px;box-shadow:0 4px 0 var(--g-honey-dark);transform:rotate(-2deg)}
-.nf-level.boss{background:var(--g-pink);color:#fff;box-shadow:0 4px 0 var(--g-pink-dark)}
+.nf-level.boss{background:var(--g-pink-cta);color:#fff;box-shadow:0 4px 0 var(--g-pink-dark)}
 
 /* ---------- hero ---------- */
 .hero h1{font-family:var(--g-font-head)!important;font-weight:700!important;font-size:clamp(42px,6vw,72px)!important;text-shadow:0 5px 0 rgba(0,0,0,.35)}
 .hero-role{font-family:var(--g-font-head)!important;color:var(--g-honey)!important;-webkit-text-fill-color:var(--g-honey)!important;background:none!important}
 .hero-text .highlight,.highlight{color:var(--g-pink)!important;font-weight:800;background:none!important;-webkit-text-fill-color:var(--g-pink)!important}
 .btn{font-family:var(--g-font-head)!important;font-weight:700!important;border-radius:999px!important;border:0!important;transition:transform .1s,box-shadow .1s!important}
-.btn.primary{background:var(--g-pink)!important;color:#fff!important;box-shadow:0 6px 0 var(--g-pink-dark)!important}
+.btn.primary{background:var(--g-pink-cta)!important;color:#fff!important;box-shadow:0 6px 0 var(--g-pink-dark)!important}
 .btn.primary.resume-button{background:var(--g-honey)!important;color:#241a00!important;box-shadow:0 6px 0 var(--g-honey-dark)!important}
 .btn.primary.resume-button path{stroke:#241a00}
 .btn:hover{transform:translateY(-2px)}
@@ -129,7 +130,7 @@ html[lang=he] body{font-family:"Rubik",var(--g-font-body)}
 /* ---------- pull request (delivered by the bee) ---------- */
 #nfPager{position:fixed;bottom:24px;inset-inline-end:24px;width:340px;z-index:70;background:var(--g-panel);border:3px solid var(--g-purple);border-radius:20px;padding:16px 18px;box-shadow:0 8px 0 var(--g-purple-dark);transform:translateY(30px) scale(.9);opacity:0;pointer-events:none;transition:.35s cubic-bezier(.3,1.5,.5,1);color:var(--g-text)}
 #nfPager.show{opacity:1;transform:none;pointer-events:auto}
-#nfPager .top{display:flex;justify-content:space-between;font:700 12px var(--g-font-head);color:var(--g-purple);margin-bottom:8px}
+#nfPager .top{display:flex;justify-content:space-between;font:700 12px var(--g-font-head);color:#c084fc;margin-bottom:8px}
 #nfPager h4{font:700 16px var(--g-font-head);margin-bottom:6px}
 #nfPager p{font-size:14px;color:var(--g-muted);line-height:1.5;margin-bottom:14px}
 #nfPager .acts{display:flex;gap:10px}
@@ -171,7 +172,7 @@ html:not([dir=rtl]) #nfPager,[dir=rtl] #nfToasts{bottom:92px}
 #nfTerm input{flex:1;background:transparent;border:0;outline:0;color:var(--g-text);font-family:var(--mono);font-size:14px}
 
 /* ---------- terminal theme (green-on-black) ---------- */
-body.oncall{--g-bg:#04100a;--g-panel:#07190f;--g-panel-2:#0b2416;--g-pink:#3ddc97;--g-pink-dark:#1f9e68;--g-purple:#2dd4bf;--g-purple-dark:#0f766e;--g-honey:#a3f7bf;--g-honey-dark:#4fbf7a;--g-text:#d7ffe6;--g-muted:#86c9a2}
+body.oncall{--g-pink-cta:#1f9e68;--g-bg:#04100a;--g-panel:#07190f;--g-panel-2:#0b2416;--g-pink:#3ddc97;--g-pink-dark:#1f9e68;--g-purple:#2dd4bf;--g-purple-dark:#0f766e;--g-honey:#a3f7bf;--g-honey-dark:#4fbf7a;--g-text:#d7ffe6;--g-muted:#86c9a2}
 body.oncall{background-image:radial-gradient(rgba(61,220,151,.08) 1px,transparent 1.5px)!important;background-size:22px 22px!important}
 body.oncall::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;background:repeating-linear-gradient(0deg,rgba(61,220,151,.035) 0 1px,transparent 1px 3px)}
 body.oncall h1,body.oncall h2,body.oncall h3{font-family:var(--mono)!important}
@@ -205,6 +206,21 @@ body.oncall h1,body.oncall h2,body.oncall h3{font-family:var(--mono)!important}
   #nfPager h4{font-size:14px}
   #nfToasts{inset-inline-start:12px;bottom:84px}
   .nf-toast{min-width:0}
+}
+/* ---------- large screens: scale the whole type ramp up a little ---------- */
+@media(min-width:1440px){
+  html{font-size:17px}
+  .nf-level{font-size:13px}
+  .nf-chip,#nfPager button,#nfBee .bubble{font-size:14px}
+  #nfXp .lvl,#nfXp .trophy,#nfPager .top{font-size:13px}
+  .riddle-code code{font-size:14px}
+  .puzzle-skill .text{font-size:16px!important}
+}
+@media(min-width:1800px){
+  html{font-size:18px}
+  .nf-level{font-size:14px}
+  .riddle-code code{font-size:15px}
+  .puzzle-skill .text{font-size:17px!important}
 }
 @media(prefers-reduced-motion:reduce){
   .nf-stat,#nfBee svg,#nfBee .wing,.nf-stage.run .nf-ic,.nf-toast{animation:none!important}
